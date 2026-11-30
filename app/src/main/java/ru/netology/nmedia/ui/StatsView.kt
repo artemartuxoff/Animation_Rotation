@@ -100,7 +100,7 @@ class StatsView @JvmOverloads constructor(
             addUpdateListener { interpolator = LinearInterpolator()
                 duration = 2_000
                 progress = it.animatedValue as Float
-                invalidate()
+                 invalidate()
             }
             start()
         }
