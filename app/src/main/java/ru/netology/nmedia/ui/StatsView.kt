@@ -1,5 +1,6 @@
 package ru.netology.nmedia.ui
 
+import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
@@ -72,6 +73,8 @@ class StatsView @JvmOverloads constructor(
         if (data.isEmpty()) {
             return
         }
+        canvas.save()
+        canvas.rotate(360F * progress, center.x, center.y)
 
         var startFrom = -90F
         for ((index, datum) in data.withIndex()) {
@@ -81,12 +84,18 @@ class StatsView @JvmOverloads constructor(
             startFrom += angle
         }
 
+        canvas.restore()
+
         canvas.drawText(
             "%.2f%%".format(data.sum() * 100),
             center.x,
             center.y + textPaint.textSize / 4,
             textPaint,
         )
+
+
+
+
     }
 
     private fun update() {
@@ -104,6 +113,9 @@ class StatsView @JvmOverloads constructor(
             }
             start()
         }
+
+
+
     }
 
     private fun randomColor() = Random.nextInt(0xFF000000.toInt(), 0xFFFFFFFF.toInt())
